@@ -1,0 +1,215 @@
+<Window x:Class="PulseForge.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PulseForge" Width="1180" Height="760" MinWidth="1040" MinHeight="680"
+        WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize" Background="#090C10">
+  <Window.Resources>
+    <Style x:Key="Label" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style x:Key="Value" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style x:Key="ProfileRadio" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+      <Setter Property="Background" Value="#11161C"/>
+      <Setter Property="BorderBrush" Value="#29313B"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Margin" Value="0,0,8,8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="card" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="12,10">
+              <StackPanel>
+                <TextBlock Text="{TemplateBinding Content}" FontSize="12" FontWeight="SemiBold"/>
+                <TextBlock x:Name="marker" Text="○" Foreground="#58636E" HorizontalAlignment="Right" Margin="0,-17,0,0"/>
+              </StackPanel>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="card" Property="Background" Value="#171D24"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="card" Property="BorderBrush" Value="{StaticResource CyanBrush}"/>
+                <Setter TargetName="card" Property="Background" Value="#13221F"/>
+                <Setter TargetName="marker" Property="Text" Value="●"/>
+                <Setter TargetName="marker" Property="Foreground" Value="{StaticResource CyanBrush}"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="card" Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+
+  <Border BorderBrush="#252C34" BorderThickness="1" Background="#090C10">
+    <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="56"/><RowDefinition Height="*"/><RowDefinition Height="30"/></Grid.RowDefinitions>
+
+      <Border Grid.Row="0" BorderBrush="#20272F" BorderThickness="0,0,0,1" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+        <Grid Margin="22,0,8,0">
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Border Width="27" Height="27" CornerRadius="6" Background="#5BE7C4" Margin="0,0,10,0">
+              <TextBlock Text="P" Foreground="#07100E" FontWeight="Black" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock Text="PULSE" FontSize="14" FontWeight="Bold" VerticalAlignment="Center"/>
+            <TextBlock Text="FORGE" FontSize="14" Foreground="{StaticResource CyanBrush}" FontWeight="Bold" VerticalAlignment="Center"/>
+            <Border Background="#1C252B" CornerRadius="4" Padding="6,2" Margin="10,0,0,0"><TextBlock Text="ALPHA 01" FontSize="9" Foreground="#93A1AC"/></Border>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal">
+            <Button Content="—" Width="42" Background="Transparent" BorderThickness="0" Click="Minimize_Click"/>
+            <Button Content="□" Width="42" Background="Transparent" BorderThickness="0" Click="Maximize_Click"/>
+            <Button Content="×" Width="42" Background="Transparent" BorderThickness="0" Click="Close_Click"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Grid Grid.Row="1" Margin="28,24,28,20">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="1.08*"/><ColumnDefinition Width="24"/><ColumnDefinition Width="0.92*"/></Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="18"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <StackPanel>
+            <TextBlock Text="STABILITY CAMPAIGN" FontSize="11" Foreground="{StaticResource CyanBrush}" FontWeight="Bold"/>
+            <TextBlock Text="Find the fault. Fast." FontSize="34" FontWeight="SemiBold" Margin="0,6,0,3"/>
+            <TextBlock Text="Purpose-built CPU and memory validation with deterministic error detection." Foreground="{StaticResource MutedBrush}" FontSize="13"/>
+          </StackPanel>
+
+          <Border Grid.Row="2" Background="#0D1116" BorderBrush="#252D36" BorderThickness="1" CornerRadius="11" Padding="22">
+            <Grid>
+              <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel>
+                  <TextBlock x:Name="StateLabel" Text="READY" Foreground="{StaticResource CyanBrush}" FontSize="11" FontWeight="Bold"/>
+                  <TextBlock x:Name="PhaseLabel" Text="Awaiting launch" FontSize="24" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                </StackPanel>
+                <Border Grid.Column="1" x:Name="ResultBadge" BorderBrush="#34404A" BorderThickness="1" CornerRadius="20" Padding="13,7" VerticalAlignment="Top">
+                  <TextBlock x:Name="ResultText" Text="NO RESULT" FontSize="10" FontWeight="Bold" Foreground="#83909C"/>
+                </Border>
+              </Grid>
+
+              <StackPanel Grid.Row="1" VerticalAlignment="Center">
+                <TextBlock x:Name="TimeText" Text="00:00" FontFamily="Cascadia Mono, Consolas" FontSize="64" FontWeight="Light"/>
+                <Grid Margin="0,13,0,0">
+                  <ProgressBar x:Name="RunProgress" Height="4" Minimum="0" Maximum="1" Background="#222A32" Foreground="{StaticResource CyanBrush}" BorderThickness="0"/>
+                </Grid>
+                <Grid Margin="0,17,0,0">
+                  <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                  <StackPanel><TextBlock Text="CYCLE" Style="{StaticResource Label}"/><TextBlock x:Name="CycleText" Text="—" Style="{StaticResource Value}" Margin="0,4,0,0"/></StackPanel>
+                  <StackPanel Grid.Column="1"><TextBlock Text="VALIDATED" Style="{StaticResource Label}"/><TextBlock x:Name="VerifiedText" Text="—" Style="{StaticResource Value}" Margin="0,4,0,0"/></StackPanel>
+                  <StackPanel Grid.Column="2"><TextBlock Text="ENGINE" Style="{StaticResource Label}"/><TextBlock x:Name="EngineText" Text="AUTO" Style="{StaticResource Value}" Margin="0,4,0,0"/></StackPanel>
+                </Grid>
+              </StackPanel>
+
+              <Border Grid.Row="2" x:Name="ScorePanel" Background="#11171C" BorderBrush="#263139" BorderThickness="1" CornerRadius="7" Padding="12" Margin="0,0,0,9" Visibility="Collapsed">
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <StackPanel>
+                    <TextBlock Text="PULSEMARK v1" Style="{StaticResource Label}"/>
+                    <ItemsControl x:Name="ScoreItems" Margin="0,5,0,0">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <TextBlock Foreground="#AAB5BD" FontSize="11" Margin="0,2"><Run Text="{Binding Phase}"/><Run Text="  "/><Run Text="{Binding Display}" Foreground="#F2F6F8"/></TextBlock>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                    <TextBlock Text="COMPOSITE" Style="{StaticResource Label}" HorizontalAlignment="Right"/>
+                    <TextBlock x:Name="CompositeText" Text="—" FontFamily="Cascadia Mono, Consolas" FontSize="27" Foreground="{StaticResource CyanBrush}" HorizontalAlignment="Right"/>
+                  </StackPanel>
+                </Grid>
+              </Border>
+
+              <Border Grid.Row="3" x:Name="DiagnosisPanel" Background="#151A20" CornerRadius="7" Padding="13" Visibility="Collapsed">
+                <StackPanel>
+                  <TextBlock x:Name="DiagnosisTitle" Text="Failure isolated" Foreground="{StaticResource OrangeBrush}" FontWeight="SemiBold"/>
+                  <TextBlock x:Name="DiagnosisText" Margin="0,5,0,0" Foreground="#AAB4BC" TextWrapping="Wrap" FontSize="12"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+          </Border>
+
+          <Grid Grid.Row="3" Margin="0,16,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <Button x:Name="StartButton" Grid.Column="0" Click="Start_Click" Background="#5BE7C4" Foreground="#07110E" BorderBrush="#5BE7C4" Padding="18,13">
+              <TextBlock Text="START CAMPAIGN" FontSize="12" FontWeight="Bold"/>
+            </Button>
+            <Button x:Name="StopButton" Grid.Column="2" Click="Stop_Click" IsEnabled="False" Background="#21191A" BorderBrush="#5A3333" Padding="18,13">
+              <TextBlock Text="STOP" FontSize="12" FontWeight="Bold" Foreground="#FF9A91"/>
+            </Button>
+          </Grid>
+        </Grid>
+
+        <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel>
+            <TextBlock Text="TEST PROFILE" Style="{StaticResource Label}" Margin="0,0,0,9"/>
+            <UniformGrid Columns="2">
+              <RadioButton x:Name="CampaignRadio" Style="{StaticResource ProfileRadio}" Content="PHASED CAMPAIGN" IsChecked="True" Tag="Campaign"/>
+              <RadioButton Style="{StaticResource ProfileRadio}" Content="VECTOR POWER" Tag="CoreVector"/>
+              <RadioButton Style="{StaticResource ProfileRadio}" Content="CLOCK TRANSIENTS" Tag="TransientHammer"/>
+              <RadioButton Style="{StaticResource ProfileRadio}" Content="CORE SWEEP" Tag="CoreSweep"/>
+              <RadioButton Style="{StaticResource ProfileRadio}" Content="CACHE / RING" Tag="CacheCoherency"/>
+              <RadioButton Style="{StaticResource ProfileRadio}" Content="MEMORY / IMC" Tag="MemoryController"/>
+              <RadioButton x:Name="ShaderRadio" Style="{StaticResource ProfileRadio}" Content="SHADER FORGE" Tag="ShaderCompile"/>
+            </UniformGrid>
+
+            <TextBlock Text="DURATION" Style="{StaticResource Label}" Margin="0,11,0,8"/>
+            <ComboBox x:Name="DurationCombo" SelectedIndex="2">
+              <ComboBoxItem Content="1 minute" Tag="1"/><ComboBoxItem Content="5 minutes" Tag="5"/>
+              <ComboBoxItem Content="10 minutes" Tag="10"/><ComboBoxItem Content="30 minutes" Tag="30"/>
+              <ComboBoxItem Content="60 minutes" Tag="60"/><ComboBoxItem Content="120 minutes" Tag="120"/>
+            </ComboBox>
+
+            <Grid Margin="0,18,0,0">
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <StackPanel Margin="0,0,8,0">
+                <Grid><TextBlock Text="MEMORY" Style="{StaticResource Label}"/><TextBlock x:Name="MemoryValue" Text="4096 MiB" HorizontalAlignment="Right" Style="{StaticResource Value}"/></Grid>
+                <Slider x:Name="MemorySlider" Minimum="512" Maximum="16384" Value="4096" TickFrequency="512" IsSnapToTickEnabled="True" ValueChanged="MemorySlider_ValueChanged"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                <Grid><TextBlock Text="WORKERS" Style="{StaticResource Label}"/><TextBlock x:Name="WorkersValue" Text="16" HorizontalAlignment="Right" Style="{StaticResource Value}"/></Grid>
+                <Slider x:Name="WorkersSlider" Minimum="1" Maximum="64" Value="16" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="WorkersSlider_ValueChanged"/>
+              </StackPanel>
+            </Grid>
+
+            <Grid Margin="0,17,0,0">
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <StackPanel>
+                <TextBlock Text="VECTOR PATH" Style="{StaticResource Label}" Margin="0,0,0,8"/>
+                <ComboBox x:Name="SimdCombo" SelectedIndex="0"><ComboBoxItem Content="Auto" Tag="Auto"/><ComboBoxItem Content="AVX2" Tag="Avx2"/><ComboBoxItem x:Name="Avx512Item" Content="AVX-512" Tag="Avx512"/></ComboBox>
+              </StackPanel>
+              <StackPanel Grid.Column="2">
+                <TextBlock Text="PULSE EDGE" Style="{StaticResource Label}" Margin="0,0,0,8"/>
+                <ComboBox x:Name="PulseCombo" SelectedIndex="1"><ComboBoxItem Content="4 ms" Tag="4"/><ComboBoxItem Content="12 ms" Tag="12"/><ComboBoxItem Content="25 ms" Tag="25"/><ComboBoxItem Content="50 ms" Tag="50"/></ComboBox>
+              </StackPanel>
+            </Grid>
+
+            <Border Background="#11161C" BorderBrush="#29313B" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,20,0,0">
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="4"/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <Border Background="{StaticResource OrangeBrush}" CornerRadius="2"/>
+                <StackPanel Grid.Column="2">
+                  <TextBlock Text="HIGH-INTENSITY WORKLOAD" FontSize="10" Foreground="{StaticResource OrangeBrush}" FontWeight="Bold"/>
+                  <TextBlock Text="Close important work first. Cooling must be adequate. PulseForge stops on its first verified mismatch; a hard reset can still occur on severely unstable hardware." TextWrapping="Wrap" Foreground="#97A2AB" FontSize="11" Margin="0,4,0,0" LineHeight="16"/>
+                </StackPanel>
+              </Grid>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+
+      <Grid Grid.Row="2" Background="#0C1014">
+        <TextBlock x:Name="CapabilityText" Margin="20,0" VerticalAlignment="Center" FontSize="10" Foreground="#687580"/>
+        <TextBlock Text="LOCAL ONLY  •  NO TELEMETRY  •  NO DRIVER" HorizontalAlignment="Right" Margin="0,0,20,0" VerticalAlignment="Center" FontSize="9" Foreground="#53606B"/>
+      </Grid>
+    </Grid>
+  </Border>
+</Window>

@@ -1,0 +1,23 @@
+# Build output
+bin/
+obj/
+artifacts/
+publish/
+
+# Workspace-local toolchain
+.dotnet-sdk/
+
+# IDE and user state
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Test output
+TestResults/
+*.trx
+
+# Signing material must never enter source control
+*.pfx
+*.p12
+*.snk
