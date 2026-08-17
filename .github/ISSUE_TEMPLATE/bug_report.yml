@@ -1,0 +1,53 @@
+name: Fault or incorrect result
+description: Report an engine, interface, or result-classification problem.
+title: "[bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not attach crash dumps or logs containing personal information.
+  - type: input
+    id: version
+    attributes:
+      label: PulseForge version or commit
+    validations:
+      required: true
+  - type: input
+    id: processor
+    attributes:
+      label: Processor and motherboard
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Test settings
+      description: Profile, duration, workers, memory, vector path, and pulse edge.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Observed result
+      description: Include the phase, exact message, score spread, and whether the behavior repeats.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Confirmation
+      options:
+        - label: I removed secrets and unrelated personal or system data.
+          required: true
